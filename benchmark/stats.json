@@ -1,0 +1,152 @@
+{
+  "version": "1.0",
+  "seed": 20261226,
+  "problems": 1000,
+  "prompts": 7000,
+  "lite_problems": 200,
+  "lite_prompts": 1400,
+  "families": [
+    "shop",
+    "order",
+    "clock",
+    "clubs"
+  ],
+  "levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "variants": [
+    "original",
+    "paraphrase",
+    "reorder",
+    "rename",
+    "distractor",
+    "numerals",
+    "changed"
+  ],
+  "validation": {
+    "checked": 7000,
+    "failures": 0
+  },
+  "answer_types": {
+    "integer": 500,
+    "name": 250,
+    "time": 250
+  },
+  "words": {
+    "shop-1": {
+      "min": 31,
+      "mean": 36.9,
+      "max": 49
+    },
+    "shop-2": {
+      "min": 44,
+      "mean": 52.9,
+      "max": 72
+    },
+    "shop-3": {
+      "min": 50,
+      "mean": 61.0,
+      "max": 79
+    },
+    "shop-4": {
+      "min": 59,
+      "mean": 69.9,
+      "max": 88
+    },
+    "shop-5": {
+      "min": 70,
+      "mean": 82.0,
+      "max": 101
+    },
+    "order-1": {
+      "min": 22,
+      "mean": 24.3,
+      "max": 32
+    },
+    "order-2": {
+      "min": 28,
+      "mean": 30.3,
+      "max": 38
+    },
+    "order-3": {
+      "min": 34,
+      "mean": 36.3,
+      "max": 44
+    },
+    "order-4": {
+      "min": 40,
+      "mean": 42.3,
+      "max": 50
+    },
+    "order-5": {
+      "min": 46,
+      "mean": 48.4,
+      "max": 56
+    },
+    "clock-1": {
+      "min": 36,
+      "mean": 46.5,
+      "max": 62
+    },
+    "clock-2": {
+      "min": 41,
+      "mean": 52.7,
+      "max": 68
+    },
+    "clock-3": {
+      "min": 46,
+      "mean": 57.6,
+      "max": 73
+    },
+    "clock-4": {
+      "min": 52,
+      "mean": 63.0,
+      "max": 81
+    },
+    "clock-5": {
+      "min": 57,
+      "mean": 69.0,
+      "max": 84
+    },
+    "clubs-1": {
+      "min": 44,
+      "mean": 46.8,
+      "max": 55
+    },
+    "clubs-2": {
+      "min": 38,
+      "mean": 40.9,
+      "max": 49
+    },
+    "clubs-3": {
+      "min": 48,
+      "mean": 50.9,
+      "max": 59
+    },
+    "clubs-4": {
+      "min": 107,
+      "mean": 110.4,
+      "max": 119
+    },
+    "clubs-5": {
+      "min": 108,
+      "mean": 111.2,
+      "max": 120
+    }
+  },
+  "words_all": {
+    "min": 22,
+    "mean": 56.7,
+    "max": 120
+  },
+  "example_responses": 5600,
+  "sha256": {
+    "example-responses-lite.jsonl": "8d6ff126df3fec21db62eac6135ff0bf97296830f4139c4bf71fdc2ffe4f516a",
+    "flipaudit-v1-lite.jsonl": "ed4b2a949ddf35bbf8797b206568ccc3a3e2741475c2f70147c67d391b14b94a",
+    "flipaudit-v1.jsonl": "308e91e8b1e18892ead891a41335f681478966612e4bc4b011f6f653d457889f"
+  }
+}

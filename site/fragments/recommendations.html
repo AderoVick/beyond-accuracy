@@ -1,0 +1,10 @@
+<ol class="recs">
+  <li><strong>Make the problem, not the response, the unit</strong> of every standard error and test. “95%” intervals that treated responses as independent covered as rarely as {{covnaive_all_lo}}% of the time.</li>
+  <li><strong>Sample each prompt more than once</strong>, preferably four times, and report the disagreement between samples and pass<sup>k</sup> with their unbiased estimators alongside accuracy.</li>
+  <li><strong>Ask several wordings of each problem</strong> and report the excess flip rate, its hidden part and the test, never a flip rate from one sample per wording.</li>
+  <li><strong>Include edited twins</strong> and report how often a model gives the old answer.</li>
+  <li><strong>Check calibration with the problem-clustered test</strong> and a problem bootstrap; a small plug-in ECE is not evidence of calibration.</li>
+  <li><strong>Size the run for the question</strong>: more problems for precise accuracy, more samples per prompt to detect small sensitivity.</li>
+  <li><strong>Compare models of different strength on the log-odds scale</strong> as well: a stronger model flips fewer answers even at the same sensitivity.</li>
+  <li><strong>Draw a private copy of the benchmark</strong> for any evaluation whose result matters.</li>
+</ol>

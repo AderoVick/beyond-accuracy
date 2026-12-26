@@ -1,0 +1,7 @@
+<p>Seven simulated models were run through the benchmark {{replicates_total}} times in all. Five share an accuracy of {{ta_steady}}%; one is stronger ({{ta_strong}}%) but as sensitive to wording as the brittle one; one, the null check, is not sensitive at all. Because their true behaviour is known, every estimate can be scored.</p>
+<ul>
+  <li><strong>One-sample flip rates mislead.</strong> They ran from {{est_phi_naive_flip_strong}}% to {{est_phi_naive_flip_erratic}}% and ranked a model that is barely sensitive to wording as the worst of all. The unbiased excess flip rate was on target for every model, with 95% intervals that covered the truth in {{covphi_lo}}–{{covphi_hi}}% of runs, and its test rejected in {{rej_h_unbiased_invariant}}% of runs for the model with no sensitivity.</li>
+  <li><strong>Responses are not independent.</strong> Intervals for accuracy that treated them so covered in as few as {{covnaive_all_lo}}% of runs; with problems as the unit, {{covcl_all_lo}}–{{covcl_all_hi}}%.</li>
+  <li><strong>Calibration tests need the same care.</strong> The usual test called a calibrated model miscalibrated in {{rej_ce2_iid_steady}}% of runs; the problem-clustered one in {{rej_ce2_cluster_steady}}%.</li>
+  <li><strong>Stronger is not the same as more robust.</strong> At the same log-odds sensitivity, the {{ta_strong}}% model flipped {{phi_ratio_bs}} times fewer answers than the {{ta_brittle}}% one. The mixed model separates the two.</li>
+</ul>

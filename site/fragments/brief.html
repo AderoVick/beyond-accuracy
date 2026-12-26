@@ -1,0 +1,34 @@
+<h2>The problem</h2>
+<p>Language models are compared, bought and approved on benchmark accuracy: the share of questions answered correctly. Two models with the same score can behave very differently. One gives the same answer however a question is phrased; another changes its answer when names are swapped or the facts are listed in another order. One gives the same answer every time it is asked; another is right only some of the time. One notices when a familiar problem has been changed; another repeats the answer it remembers. One states 90% confidence when it is right nine times in ten; another states it regardless. Accuracy shows none of this. And the error bars attached to accuracy usually treat each response as independent evidence, which overstates how much a benchmark of a few hundred questions can show.</p>
+
+<h2>What this work provides</h2>
+<ul>
+  <li><strong>An open benchmark</strong> of {{bench_problems}} reasoning problems, each in six wordings with the same answer and an edited twin with a different one: {{bench_prompts}} prompts, every one machine-checked. Fresh private copies can be generated at will, so results cannot be inflated by a model having seen the questions.</li>
+  <li><strong>A scoring tool</strong> that reads a model's free-text answers and reports, with honest error bars: accuracy; how often repeated answers agree; how often answers change under rewording that should not matter, and how much of that accuracy cannot show; how often edited problems get stale answers; and whether stated confidence can be trusted.</li>
+  <li><strong>Evidence that the measurements work</strong>, from {{replicates_total}} simulated benchmark runs by models whose true behaviour is known, and a guide to how large an evaluation must be.</li>
+</ul>
+
+<h2>What the simulation showed</h2>
+<ul>
+  <li>Five simulated models with identical accuracy ({{ta_steady}}%) differed nine-fold in how often rewording flipped their answers, and the tool told them apart in a single run.</li>
+  <li>The obvious flip-rate measure, one answer per wording, reported {{est_phi_naive_flip_steady}}% for a model whose rewordings flip {{tr_phi_unbiased_steady}}% of answers. It measures the model's randomness, not its sensitivity, and ranked the wrong model worst.</li>
+  <li>Error bars that treat responses as independent covered the truth as rarely as {{covnaive_all_lo}}% of the time instead of 95%; the usual calibration test flagged a well-calibrated model in {{rej_ce2_iid_steady}}% of runs. The corrected versions held their stated levels.</li>
+  <li>A stronger model can look more robust without being so: at the same underlying sensitivity, a {{ta_strong}}%-accurate model flipped {{phi_ratio_bs}} times fewer answers than a {{ta_brittle}}% one.</li>
+</ul>
+<p>No real language model was evaluated. The point of the simulation is to establish which measurements can be trusted before they are applied where the truth is unknown.</p>
+
+<h2>What to ask for</h2>
+<ol class="recs">
+  <li>Error bars computed with questions, not responses, as the unit, and paired, question-level comparisons when two models are ranked.</li>
+  <li>Several samples per question, with the agreement between them and the chance that all of them are right.</li>
+  <li>Several wordings per question, with the excess flip rate and a test of hidden sensitivity, not a single-sample flip rate.</li>
+  <li>Edited versions of familiar problems, with the share of stale answers.</li>
+  <li>Calibration of stated confidence, tested with questions as the unit.</li>
+  <li>A private, freshly generated copy of the test set for any decision that matters.</li>
+</ol>
+
+<h2>Where it is useful</h2>
+<p><strong>Buyers and deployers</strong> choosing between models for tasks phrased by end users, where an answer that depends on wording is a defect. <strong>Model builders</strong> who need to know whether a new version is more reliable or only more accurate. <strong>Regulators and auditors</strong> who need evaluation evidence with stated error, and a test set that has not leaked. <strong>Investors</strong> assessing claims of model quality: a reliability profile with honest error bars is harder to game than a single score.</p>
+
+<h2>Limits</h2>
+<p>The benchmark covers four families of arithmetic and logic word problems, in English, with templated wording; it measures stability on these problems, not reasoning in general. The evidence for the methods comes from simulated models; applying the tool to real models is the next step, and the tool is ready for it.</p>

@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software, the benchmark or the findings, please cite it as below."
+title: "Beyond accuracy: a statistical framework for detecting hidden reasoning failures in large language models"
+authors:
+  - family-names: Adero
+    given-names: Victor Odhiambo
+    orcid: "https://orcid.org/0009-0004-9707-9954"
+version: 1.0.0
+date-released: 2026-12-26
+repository-code: "https://github.com/AderoVick/beyond-accuracy"
+url: "https://aderovick.github.io/beyond-accuracy/"
+license: MIT
+preferred-citation:
+  type: report
+  license: CC-BY-4.0
+  title: "Beyond accuracy: a statistical framework for detecting hidden reasoning failures in large language models"
+  authors:
+    - family-names: Adero
+      given-names: Victor Odhiambo
+      orcid: "https://orcid.org/0009-0004-9707-9954"
+  year: 2026
+  url: "https://aderovick.github.io/beyond-accuracy/paper.html"
+  institution:
+    name: "AderoVick working papers"
+keywords:
+  - language model evaluation
+  - reasoning
+  - benchmark
+  - prompt sensitivity
+  - robustness
+  - calibration
+  - pass^k
+  - U-statistics
+  - cluster-robust inference
+  - generalized linear mixed models
+  - Monte Carlo

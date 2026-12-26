@@ -1,0 +1,17 @@
+{
+  "title": "Beyond accuracy",
+  "summary": "Two models with the same accuracy can differ sharply in how often a reworded problem flips their answer. An original 7,000-prompt twin-problem benchmark, unbiased estimators of the flips, instability and calibration error that accuracy hides, and a scorer that runs in the browser.",
+  "category": "Research",
+  "websiteUrl": "https://aderovick.github.io/beyond-accuracy/",
+  "appUrl": "https://aderovick.github.io/beyond-accuracy/#demo",
+  "status": "Working paper",
+  "featured": true,
+  "topics": [
+    "LLM Evaluation",
+    "Benchmarks",
+    "Robustness",
+    "Calibration",
+    "Mixed Models",
+    "Python"
+  ]
+}

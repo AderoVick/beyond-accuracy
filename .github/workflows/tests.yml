@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[test]"
+      - name: Unit tests (numbers, benchmark and solvers, scoring, exact unbiasedness, calibration, mixed model)
+        run: python -m pytest -q
+      - name: Re-solve every released prompt from its text
+        run: python -m flipaudit validate benchmark/flipaudit-v1.jsonl
+      - name: Smoke-test the scorer and the study pipeline
+        run: python experiments/smoke_test.py

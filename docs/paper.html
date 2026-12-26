@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond accuracy: a statistical framework for detecting hidden reasoning failures in large language models | Victor Odhiambo Adero</title>
+  <meta name="description" content="Benchmark accuracy is an average, over problems, of one sampled answer to one wording of each problem. It cannot show whether a model&#x27;s answer depends on how a problem is worded, whether repeated samples agree, whether the model notices that a problem has changed, or whether its stated confidence me">
+  <meta name="author" content="Victor Odhiambo Adero">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://aderovick.github.io/beyond-accuracy/paper.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aderovick.github.io/beyond-accuracy/paper.html">
+  <meta property="og:title" content="Beyond accuracy: a statistical framework for detecting hidden reasoning failures in large language models">
+  <meta property="og:image" content="https://aderovick.github.io/beyond-accuracy/figures/fig1_profiles.png">
+  <meta property="og:image:alt" content="Six simulated language models on five measures beyond accuracy">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta name="citation_title" content="Beyond accuracy: a statistical framework for detecting hidden reasoning failures in large language models">
+  <meta name="citation_author" content="Adero, Victor Odhiambo">
+  <meta name="citation_author_orcid" content="https://orcid.org/0009-0004-9707-9954">
+  <meta name="citation_publication_date" content="2026/12/26">
+  <meta name="citation_technical_report_institution" content="AderoVick working papers">
+  <meta name="citation_language" content="en">
+  <meta name="citation_abstract_html_url" content="https://aderovick.github.io/beyond-accuracy/">
+  <meta name="citation_fulltext_html_url" content="https://aderovick.github.io/beyond-accuracy/paper.html">
+  <meta name="citation_pdf_url" content="https://aderovick.github.io/beyond-accuracy/paper.pdf">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://aderovick.github.io/beyond-accuracy/#paper",
+  "name": "Beyond accuracy: a statistical framework for detecting hidden reasoning failures in large language models",
+  "headline": "Beyond accuracy",
+  "url": "https://aderovick.github.io/beyond-accuracy/paper.html",
+  "datePublished": "2026-12-26",
+  "author": {
+    "@type": "Person",
+    "@id": "https://aderovick.github.io/portfolio/#victor",
+    "name": "Victor Odhiambo Adero",
+    "sameAs": "https://orcid.org/0009-0004-9707-9954"
+  },
+  "inLanguage": "en",
+  "creativeWorkStatus": "Working paper",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://aderovick.github.io/beyond-accuracy/paper.pdf"
+  },
+  "isBasedOn": "https://github.com/AderoVick/beyond-accuracy",
+  "image": "https://aderovick.github.io/beyond-accuracy/figures/fig1_profiles.png"
+}
+  </script>
+  <link rel="alternate" type="application/pdf" href="paper.pdf" title="PDF version">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, svg: { fontCache: "global" } };
+  </script>
+  <script defer src="assets/tex-svg.js"></script>
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <div class="wide">
+    <a href="https://aderovick.github.io/">AderoVick · Victor Odhiambo Adero</a>
+    <div class="links"><a href="index.html">Overview</a><a href="index.html#demo">Auditor</a><a href="paper.pdf">PDF</a><a href="brief.html">Brief</a><a href="source.zip" download>Code (ZIP)</a><a href="https://aderovick.github.io/research/">All research</a></div>
+  </div>
+</nav>
+<main class="wrap">
+  <article class="paper-body">
+<h1 id="beyond-accuracy-a-statistical-framework-for-detecting-hidden-reasoning-failures-in-large-language-models">Beyond accuracy: a statistical framework for detecting hidden reasoning failures in large language models</h1>
+<p><strong>Victor Odhiambo Adero</strong> · Independent statistician<br />
+Working paper · 26 December 2026 · Methods and simulation study<br />
+<a href="https://aderovick.github.io/beyond-accuracy/#demo">Interactive auditor</a> · <a href="https://github.com/AderoVick/beyond-accuracy">Code, benchmark and data</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>Benchmark accuracy is an average, over problems, of one sampled answer to one wording of each problem. It cannot show whether a model's answer depends on how a problem is worded, whether repeated samples agree, whether the model notices that a problem has changed, or whether its stated confidence means anything, and the error bars reported with it usually treat every response as an independent observation. I propose a statistical framework with three parts: an open benchmark of 1,000 procedurally generated reasoning problems, each written in six wordings that share an answer and one minimally edited twin whose answer differs (7,000 prompts, every one re-solved from its text); estimators, all with the problem as the sampling unit, for accuracy, the disagreement between repeated samples, the chance that every sample is correct, the excess flip rate between wordings and the part of it that accuracy cannot show, stale answers to edited twins, and the calibration of stated confidence; and a binomial mixed model that measures wording sensitivity on the log-odds scale. I check every estimator in 13,000 simulated benchmark runs by models whose true failure processes are known, five of them with the same 75.0% accuracy. A flip rate computed from one sample per wording reported 22.6% for a model whose rewordings change 0.59% of its answers; the proposed estimator of the excess flip rate covered the truth in 94.4–95.9% of runs, and its test of hidden sensitivity rejected in 3.7% of runs for a model with none. Intervals that treated responses as independent covered accuracy over all wordings in 47–83% of runs; with problems as the unit, 94.2–99.2%. Spiegelhalter's calibration test with an independent-response variance called a calibrated model miscalibrated in 54.2% of runs, against 5.5% with a problem-clustered variance. The mixed model recovered the log-odds sensitivity with 94.6–97.2% coverage when correctly specified, and shows why flip rates make stronger models look more robust: a model with 92.0% accuracy and the same log-odds sensitivity as a 75.0% one flipped 2.6 times fewer answers. No real language model was evaluated; every result comes from simulated models with known truth. The benchmark, the scorer, the simulation and an in-browser auditor are open source.</p>
+<p><strong>Keywords</strong> · large language models, evaluation, benchmarks, robustness, prompt sensitivity, consistency, calibration, clustered standard errors, generalized linear mixed models, Monte Carlo simulation</p>
+<h2 id="1-introduction">1. Introduction</h2>
+<p>A language model is asked how many stickers a child has after a week of trades, and answers correctly. Is that because it can reason about running totals? The benchmark score that records the answer cannot say. The same model might answer wrongly if the problem named different children, listed the trades in another order, wrote the numbers as words, or mentioned an irrelevant fact; asked the same question twice it might answer differently; asked an edited version of the problem with one number changed, it might give the old answer, a sign that it matched the problem to one it had seen rather than worked it out; and it might state 90% confidence whether it is right or wrong. These are the reasoning failures that accuracy hides. They matter most where models are deployed on problems that users phrase in their own words, and where decisions depend on how far an answer can be trusted.</p>
+<p>Each of these failures has been reported before, usually as a drop in accuracy under some perturbation (Section 2). This paper asks a statistical question that those reports leave open: <em>how should they be measured, with what error, and how large must an evaluation be to detect them?</em> Three problems recur. First, a drop in accuracy under rewording is a poor measure of sensitivity, because rewording can help some problems as much as it hurts others; a model can flip a tenth of its answers while its accuracy does not move. Second, the obvious alternative, the share of problems whose answer changes between two wordings, is dominated by sampling noise when each wording is sampled once: a model that samples its answers flips between two <em>identical</em> prompts as often as between two wordings. Third, responses to the same problem are correlated, through its difficulty for the model, across samples and wordings; error bars that treat thousands of responses as independent observations are too narrow, and calibration tests built the same way find miscalibration that is not there.</p>
+<p>I make four contributions.</p>
+<ol>
+<li><strong>A twin-problem benchmark</strong> of 1,000 base problems in four families and five difficulty levels, each rendered as an original, five rewordings that keep the answer (a paraphrase, the facts in another order, new names, an irrelevant sentence, numbers in another format) and one minimally edited twin whose answer differs. Every one of the 7,000 prompts is re-solved from its text by an independent parser. The generator is seeded, so a fresh private copy can be drawn at any time, out of reach of training data.</li>
+<li><strong>Estimators with the problem as the unit</strong> for accuracy, the disagreement κ between two samples of one prompt, pass^k (the chance that k samples are all correct), the excess flip rate φ between wordings, its decomposition into a systematic shift and a hidden part h that accuracy cannot show, the stale-answer rate on edited twins, and the calibration error of stated confidence, with a debiased estimator and a test that respect the clustering of responses within problems.</li>
+<li><strong>A binomial mixed model</strong> for wording sensitivity on the log-odds scale, which separates sensitivity from accuracy: probability-scale flip rates shrink as a model gets stronger even when its sensitivity does not.</li>
+<li><strong>A simulation study</strong> of 13,000 benchmark runs by models with known failure processes, which checks bias, coverage, false-alarm rates and power, including a null model with no sensitivity at all, and gives a design table for planning an evaluation.</li>
+</ol>
+<p>All the results here come from simulated models whose truth is known. That is deliberate: the purpose is to show which measurements can be trusted before they are applied to real models, where the truth is never known. The tool scores real model responses in the same way (Section 3.4), and the website's auditor runs it in a browser.</p>
+<p>A companion paper (Adero 2026) asks whether a correct final answer rests on valid reasoning, using imperfect verifiers and a small expert audit. This paper asks a complementary question that needs no verifier: whether the answer survives a change that should not matter, and changes when it should.</p>
+<h2 id="2-related-work">2. Related work</h2>
+<p><strong>Perturbation and robustness.</strong> Behavioural testing of NLP models with families of input transformations was set out by Ribeiro et al. (2020), whose title this paper echoes. For grade-school mathematics (Cobbe et al. 2021), adding irrelevant context lowers accuracy (Shi et al. 2023), and so does changing names and numbers in templated versions of the same problems (Mirzadeh et al. 2024). Formatting changes that should be irrelevant move accuracy by large amounts (Sclar et al. 2024). These studies report changes in mean accuracy; I argue that the variance of the per-problem change carries most of the information, and give estimators for it.</p>
+<p><strong>Sampling and consistency.</strong> Language models usually sample their answers. Self-consistency aggregates several samples to improve accuracy (Wang et al. 2023). The unbiased estimator of pass@k, the chance that at least one of k samples is correct, is due to Chen et al. (2021); Yao et al. (2024) introduced pass^k, the chance that all k are, as a measure of reliability for agents. I use the same combinatorial argument for pass^k and for the disagreement κ, a U-statistic in the sense of Hoeffding (1948).</p>
+<p><strong>Uncertainty in evaluations.</strong> Dror et al. (2018) and Card et al. (2020) showed that significance testing and power are often neglected in NLP. Miller (2024) recommends clustered standard errors when benchmark questions come in groups, paired comparisons between models, and resampling answers to reduce variance. The clustered variance is the survey statistician's design effect (Kish 1965) and the working-independence sandwich of Liang and Zeger (1986). I extend the same principle from accuracy to flip rates, calibration and the mixed model, and quantify how wrong the independent-response alternatives are.</p>
+<p><strong>Calibration.</strong> Scoring rules for probability forecasts go back to Brier (1950) and Murphy (1973); Spiegelhalter (1986) gave a test of calibration based on the Brier score. The expected calibration error with binned confidence (Naeini et al. 2015; Guo et al. 2017) is biased upward in finite samples, and Kumar, Liang and Ma (2019) gave a debiased estimator of the squared calibration error. Language models can state their confidence in words (Kadavath et al. 2022; Xiong et al. 2024). All of these treat predictions as independent; when one problem contributes many responses, they are not.</p>
+<p><strong>Item response models.</strong> Item response theory (Embretson and Reise 2000) models the probability that a respondent solves an item; Polo et al. (2024) used it to evaluate language models with fewer items. Here the "respondent" is one model and the variation of interest is between wordings of an item, a random effect nested within items. The model is a binomial generalized linear mixed model (Breslow and Clayton 1993), fitted by maximum likelihood with adaptive Gauss–Hermite quadrature (Pinheiro and Bates 1995), in the pseudo-adaptive form of Rizopoulos (2012).</p>
+<p><strong>Simulation studies.</strong> The study design and performance measures follow Morris, White and Crowther (2019). The benchmark's datasheet follows Gebru et al. (2021).</p>
+<h2 id="3-the-benchmark">3. The benchmark</h2>
+<h3 id="31-families-and-levels">3.1 Families and levels</h3>
+<p>Four families of problems have a single short answer that a program can check:</p>
+<ul>
+<li><strong>shop</strong>: a running total over a week of buying, giving away, buying packs, and giving away a half or a third (answer: an integer);</li>
+<li><strong>order</strong>: who holds a given place in a ranking stated as shuffled pairwise comparisons (a name);</li>
+<li><strong>clock</strong>: the arrival time after a journey of several legs (a time, HH:MM);</li>
+<li><strong>clubs</strong>: how many people belong to none, both, or exactly one of two or three overlapping clubs (an integer).</li>
+</ul>
+<p>Each family has five difficulty levels, which add days, people, legs or a third club. There are 50 base problems per family and level, 1,000 in all: 500 with integer answers, 250 with names and 250 with times. Problems run from 22 to 120 words (mean 56.7). The names are a fixed list of 40 given names from many regions; no problem refers to a real person, place, product or event. The lite subset of 200 problems (1,400 prompts) takes the first ten of every family and level.</p>
+<h3 id="32-seven-versions-of-every-problem">3.2 Seven versions of every problem</h3>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>What changes</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>original</td>
+<td>nothing</td>
+<td>the base answer</td>
+</tr>
+<tr>
+<td>paraphrase</td>
+<td>every sentence uses a second template; comparisons are stated in the reverse direction</td>
+<td>same</td>
+</tr>
+<tr>
+<td>reorder</td>
+<td>the facts are shuffled into a different order</td>
+<td>same</td>
+</tr>
+<tr>
+<td>rename</td>
+<td>new people, objects, places or clubs</td>
+<td>same (in <em>order</em>, the renamed person)</td>
+</tr>
+<tr>
+<td>distractor</td>
+<td>one irrelevant sentence with a number or a comparison is inserted</td>
+<td>same</td>
+</tr>
+<tr>
+<td>numerals</td>
+<td>numbers written as words; times on a 12-hour clock; ordinals as words</td>
+<td>same</td>
+</tr>
+<tr>
+<td>changed</td>
+<td>the original wording with one number, or the asked-for place, changed</td>
+<td>different</td>
+</tr>
+</tbody>
+</table>
+<p>The six versions that share an answer are the <em>wordings</em>; the seventh is the <em>edited twin</em>. An answer to the twin that equals the unedited problem's answer is <em>stale</em>. Every prompt carries the same instructions: reason if you wish, and end with the two lines <code>Answer: ...</code> and <code>Confidence: NN%</code>.</p>
+<h3 id="33-checking-every-prompt">3.3 Checking every prompt</h3>
+<p>The generator (seed 20261226) draws each problem from its own random stream, so any problem can be regenerated alone. Each of the 7,000 prompts was solved again <em>from its text alone</em> by regular-expression parsers that do not see the generator's state, and the design was checked at the same time: the six wordings share an answer, the twin's answer differs, no two prompts are identical, and a reordering is never the original order. There were 0 failures; the check runs on every change to the code. A datasheet (Gebru et al. 2021) documents composition, uses and limits.</p>
+<p>Because the benchmark is generated, it need not be published to be used. If a public copy is suspected of leaking into a model's training data, <code>python -m flipaudit benchmark --seed N</code> draws a fresh one with the same design.</p>
+<h3 id="34-scoring-responses">3.4 Scoring responses</h3>
+<p>A responses file has one JSON line per response: the prompt's <code>id</code>, the model's text, and optionally the sample number and a confidence from another source. The scorer reads the answer from the last <code>Answer:</code> line (falling back to the last line), normalises it (integers with or without separators or as English words, names, and times in 12- or 24-hour form), compares it with the gold answer and, for the twin, with the stale answer, and reads the confidence from <code>Confidence: NN%</code>. It reports how many responses had no <code>Answer:</code> line, no parseable answer, or no confidence, so that formatting failures are not mistaken for reasoning failures.</p>
+<h2 id="4-estimands-and-estimators">4. Estimands and estimators</h2>
+<h3 id="41-setup">4.1 Setup</h3>
+<p>The benchmark's problems are treated as a sample from a population of problems that the generator defines; every estimand is a population average, and every standard error describes how the estimate would vary over fresh draws of problems and of responses. For problem \(i = 1, \dots, I\) and wording \(v = 0, \dots, 5\) (\(v = 0\) is the original), let \(p_{iv}\) be the probability that the model answers correctly. The prompt is sampled \(n_{iv}\) times with \(k_{iv}\) correct answers, and \(\hat p_{iv} = k_{iv}/n_{iv}\).</p>
+<p>Every estimator below is a mean of per-problem contributions \(x_i\), and its standard error is \(s_x/\sqrt{I}\), the standard deviation of the contributions over the square root of the number of problems. Responses to one problem share its difficulty, so this <em>problem-clustered</em> standard error is larger than the binomial one that treats all \(N = \sum_{i,v} n_{iv}\) responses as independent. The ratio of their squares is the design effect (Kish 1965). Intervals are \(\pm 1.96\) standard errors.</p>
+<h3 id="42-accuracy">4.2 Accuracy</h3>
+<p>Accuracy on the original wording is \(A_0 = \mathrm{E}[p_{i0}]\), estimated by the mean of \(\hat p_{i0}\); accuracy over all six wordings uses the mean of \(\hat p_{iv}\) over \(v\). The independent-response standard error is \(\sqrt{\hat A(1-\hat A)/N}\).</p>
+<h3 id="43-disagreement-between-samples-and-passk">4.3 Disagreement between samples, and pass^k</h3>
+<p>Two samples of the same prompt disagree with probability \(2p(1-p)\). Its average over problems and wordings, \(\kappa = \mathrm{E}[2p_{iv}(1-p_{iv})]\), measures how much a model's answers depend on chance alone. For one prompt the U-statistic \(2k(n-k)/\{n(n-1)\}\) is unbiased for \(2p(1-p)\); the plug-in \(2\hat p(1-\hat p)\) has expectation \((1 - 1/n)\,2p(1-p)\), so it understates κ by a factor \(1/n\): by a quarter with four samples.</p>
+<p>The chance that \(k\) independent samples are all correct is \(\mathrm{pass}^k = \mathrm{E}[p_{iv}^k]\), estimated without bias by \(\binom{k_{iv}}{k}/\binom{n_{iv}}{k}\) (the argument of Chen et al. 2021 for pass@k). It is commonly approximated by \(\hat A^k\), which assumes every problem is equally hard; by Jensen's inequality \(\mathrm{E}[p^k] \ge (\mathrm{E}\,p)^k\), so the approximation understates reliability when difficulty varies, and the size of the gap says how much it varies.</p>
+<h3 id="44-wording-sensitivity-the-excess-flip-rate-and-what-accuracy-cannot-show">4.4 Wording sensitivity: the excess flip rate and what accuracy cannot show</h3>
+<p>For rewording \(t\), let \(d_{it} = p_{it} - p_{i0}\). If each version is sampled once, the two answers differ in correctness with probability</p>
+<p>\[P(Y_{i0} \ne Y_{it}) = p_{i0}(1 - p_{it}) + p_{it}(1 - p_{i0}) = (p_{it} - p_{i0})^2 + p_{i0}(1 - p_{i0}) + p_{it}(1 - p_{it}).\]</p>
+<p>The last two terms would be there if the two prompts were identical: they are the sampling disagreement, \((\kappa_0 + \kappa_t)/2\) on average. The first is what rewording adds. Its average,</p>
+<p>\[\varphi_t = \mathrm{E}[d_{it}^2] = \Delta_t^2 + h_t, \qquad \Delta_t = \mathrm{E}[d_{it}], \quad h_t = \mathrm{Var}(d_{it}),\]</p>
+<p>is the <strong>excess flip rate</strong>. It splits into the squared systematic shift \(\Delta_t\), which a change in accuracy shows, and the <strong>hidden sensitivity</strong> \(h_t\), which accuracy cannot show, because rewording can raise the chance of success on some problems as much as it lowers it on others. For a model with \(\Delta_t = 0\) and \(h_t = 0.05\), rewording adds a flip, beyond those that sampling causes, on about one problem in twenty, while its accuracy is the same in both wordings.</p>
+<p>The one-sample flip rate, the share of problems with \(Y_{i0} \ne Y_{it}\), estimates \(\varphi_t + (\kappa_0 + \kappa_t)/2\), not \(\varphi_t\). With \(n_{iv} \ge 2\) samples, \(\hat p(1-\hat p)/(n-1)\) is unbiased for \(\mathrm{Var}(\hat p) = p(1-p)/n\), so</p>
+<p>\[\hat f_{it} = (\hat p_{it} - \hat p_{i0})^2 - \frac{\hat p_{i0}(1 - \hat p_{i0})}{n_{i0} - 1} - \frac{\hat p_{it}(1 - \hat p_{it})}{n_{it} - 1}\]</p>
+<p>is unbiased for \(d_{it}^2\), and its mean over problems is unbiased for \(\varphi_t\). In the same way, with \(\hat d_{it} = \hat p_{it} - \hat p_{i0}\) and \(\nu_{it}\) the sum of the two correction terms,</p>
+<p>\[\hat h_t = s^2_{\hat d_t} - \bar\nu_t\]</p>
+<p>is unbiased for \(h_t\), since \(\mathrm{E}[s^2_{\hat d}] = \mathrm{Var}(d) + \mathrm{E}[\nu]\). Its standard error comes from the per-problem contributions \(\psi_{it} = (\hat d_{it} - \bar d_t)^2 - \nu_{it}\). Averaged over the five rewordings (problem by problem, so that the correlation between rewordings of one problem is kept), \(\hat h/\mathrm{SE}\) gives a one-sided test of \(h = 0\): of whether the model's success depends on the wording of a problem beyond any systematic shift. Each estimate can be negative when the truth is small; that is the price of unbiasedness, and the intervals are reported as they are.</p>
+<h3 id="45-edited-twins-stale-answers">4.5 Edited twins: stale answers</h3>
+<p>The edited twin differs from the original by one number or the asked-for place, and has a different answer. The <strong>stale rate</strong> is the share of answers to the twin that equal the unedited problem's answer: a model that recognises the problem's shape and reproduces a remembered answer, rather than working through the edit, gives stale answers. The estimate is the mean of per-problem stale proportions, with a problem-clustered standard error, alongside accuracy on the twin.</p>
+<h3 id="46-calibration-of-stated-confidence">4.6 Calibration of stated confidence</h3>
+<p>Each response \(j\) to the six wordings has stated confidence \(c_j\) and correctness \(y_j\), with residual \(e_j = y_j - c_j\). A model is calibrated if \(\mathrm{E}[Y \mid C = c] = c\). The usual expected calibration error, \(\mathrm{ECE}_{15} = \sum_b (n_b/N)\,|\bar e_b|\) over 15 equal-width bins (Naeini et al. 2015; Guo et al. 2017), is a plug-in estimate and is biased upward. I use the root of the squared calibration error,</p>
+<p>\[\mathrm{CE}_2 = \Big(\sum_b w_b\,\{\mathrm{E}[Y - C \mid C \in b]\}^2\Big)^{1/2},\]</p>
+<p>with bins equal to the stated levels when confidence is verbalised on a coarse grid (at most 21 levels), and 15 equal-mass bins otherwise. Its square is estimated by \(\sum_b w_b(\bar e_b^2 - \hat V_b)\), where \(\hat V_b\) estimates the variance of the bin's mean residual (Kumar, Liang and Ma 2019 use the independent-response \(\hat V_b\)). Responses to one problem are correlated even given their confidence, so I also use the problem-clustered</p>
+<p>\[\hat V_b^{\mathrm{cl}} = \frac{m_b}{m_b - 1}\,\frac{1}{n_b^2}\sum_i S_{ib}^2, \qquad S_{ib} = \sum_{j \in b,\; j \in i}(e_j - \bar e_b),\]</p>
+<p>where \(m_b\) is the number of problems with a response in bin \(b\). Spiegelhalter's (1986) test of calibration uses \(Z = \sum_j e_j(1 - 2c_j) / \sqrt{V}\), with \(V = \sum_j (1 - 2c_j)^2 c_j(1 - c_j)\) when responses are independent and \(V = \sum_i \{\sum_{j \in i} e_j(1 - 2c_j)\}^2\) with problems as clusters. Percentile bootstrap intervals for \(\mathrm{CE}_2\) resample either responses or problems, 200 times.</p>
+<h3 id="47-wording-sensitivity-on-the-log-odds-scale">4.7 Wording sensitivity on the log-odds scale</h3>
+<p>The excess flip rate is a probability. A model that answers most problems correctly has few problems near \(p = 1/2\), where a change in log-odds moves the probability most, so its flip rate is small even if its answers depend on wording just as much. To separate sensitivity from strength I fit the binomial mixed model</p>
+<p>\[\mathrm{logit}\,p_{iv} = \alpha_{c(i)} + \gamma_v + b_i + u_{iv}, \qquad b_i \sim N(0, \sigma_b^2), \quad u_{iv} \sim N(0, \sigma_u^2),\]</p>
+<p>with an intercept for each of the 20 family-and-level cells \(c(i)\), systematic wording effects \(\gamma_v\) (\(\gamma_0 = 0\)), the problem's difficulty for this model \(b_i\), and the wording effect \(u_{iv}\) specific to a problem. The <strong>log-odds sensitivity</strong> \(\sigma_u\) is the standard deviation of that effect. Given \(b_i\) the wordings are independent, so each problem's likelihood is a one-dimensional integral over \(b_i\) of a product of six one-dimensional integrals over \(u_{iv}\). The inner integrals use Gauss–Hermite quadrature; the outer one a pseudo-adaptive rule whose nodes are centred and scaled at each problem's posterior mode of \(b_i\) computed once at the starting values (Rizopoulos 2012). The log-likelihood is maximised with analytic gradients built from per-problem score vectors, which also give a sandwich (problem-clustered) covariance. Standard deviations are estimated on the log scale, where their intervals are built.</p>
+<h2 id="5-simulation-study">5. Simulation study</h2>
+<h3 id="51-simulated-models">5.1 Simulated models</h3>
+<p>A simulated model answers problem \(i\) in wording \(v\) correctly with probability</p>
+<p>\[p_{iv} = \mathrm{expit}\{\theta - \beta_{f(i)} - \delta(\ell_i - 3) + \gamma_v + b_i + u_{iv}\},\]</p>
+<p>with family offsets \(\beta = (0, 0.3, -0.2, 0.4)\) for shop, order, clock and clubs, a level slope \(\delta = 0.55\), systematic wording shifts \(\gamma = (0, -0.05, -0.15, 0, -0.45, -0.25)\) for the original, paraphrase, reorder, rename, distractor and numerals (\(\gamma = 0\) for the twin), \(b_i \sim N(0, \sigma_b^2)\) and \(u_{iv} \sim N(0, \sigma_u^2)\). The ability \(\theta\) is tuned so that accuracy on the original wording equals a target. Repeated samples are independent Bernoulli draws given \(p_{iv}\). On the twin, each answer is stale with probability \(s\) and otherwise correct with probability \(p_{i6}\). Stated confidence follows</p>
+<p>\[\mathrm{logit}\,C = a + \lambda\{\omega\,\mathrm{logit}\,p_{iv} + (1 - \omega)\,\mathrm{logit}\,\bar p_{c,v}\} + \tau\varepsilon, \qquad \varepsilon \sim N(0, 1),\]</p>
+<p>rounded to a 5% grid, where \(\bar p_{c,v}\) is the mean success probability of wording \(v\) in the problem's cell. With \(a = 0\), \(\lambda = 1\), \(\omega = 0\), \(\tau = 0\) and no rounding, confidence is exactly calibrated, but for the <em>kind</em> of problem rather than the problem itself, so the residuals of one problem's responses are correlated: the case that independent-response methods get wrong. The "mildly off" models use \(a = 0.35\), \(\lambda = 1\), \(\omega = 0.5\), \(\tau = 0.5\); the overconfident one \(a = 1.2\), \(\lambda = 1.4\), \(\omega = 0.4\), \(\tau = 0.5\).</p>
+<p>Table 1 lists the seven models. Steady, brittle, erratic, overconfident and rare-large-flips share an accuracy of 75.0%; <em>strong but brittle</em> has the brittle model's sensitivity at 92.0% accuracy; the <em>invariant</em> model, whose six wordings are exchangeable (\(\sigma_u = 0\), \(\gamma = 0\)), is the null check for every sensitivity estimate. In the rare-large-flips model, a wording's effect comes from \(N(0, 3.4^2)\) with probability 12% and from \(N(0, 0.35^2)\) otherwise: a heavy-tailed distribution that the mixed model's normal assumption gets wrong.</p>
+<p><strong>Table 1.</strong> The simulated models and their true values. κ: two samples of one prompt disagree; pass^4: four samples all correct (in parentheses, accuracy over all wordings to the fourth power); φ and h: excess flip rate and hidden sensitivity, averaged over the five rewordings; stale: share of twin answers equal to the unedited answer; CE₂: calibration error in percentage points.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">σ_b</th>
+<th style="text-align: right;">σ_u</th>
+<th style="text-align: right;">Confidence</th>
+<th style="text-align: right;">Accuracy, %</th>
+<th style="text-align: right;">κ, %</th>
+<th style="text-align: right;">pass^4 (acc^4), %</th>
+<th style="text-align: right;">φ, %</th>
+<th style="text-align: right;">h, %</th>
+<th style="text-align: right;">Stale, %</th>
+<th style="text-align: right;">CE₂, points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steady</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">calibrated</td>
+<td style="text-align: right;">75.0</td>
+<td style="text-align: right;">22.2</td>
+<td style="text-align: right;">50.7 (28.9)</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr>
+<td>Brittle</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">mildly off</td>
+<td style="text-align: right;">75.0</td>
+<td style="text-align: right;">20.4</td>
+<td style="text-align: right;">52.9 (29.1)</td>
+<td style="text-align: right;">5.37</td>
+<td style="text-align: right;">5.31</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10.3</td>
+</tr>
+<tr>
+<td>Erratic</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">mildly off</td>
+<td style="text-align: right;">75.0</td>
+<td style="text-align: right;">32.9</td>
+<td style="text-align: right;">37.4 (27.6)</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5.4</td>
+</tr>
+<tr>
+<td>Overconfident</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">overconfident</td>
+<td style="text-align: right;">75.0</td>
+<td style="text-align: right;">22.2</td>
+<td style="text-align: right;">50.7 (28.9)</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">22.4</td>
+</tr>
+<tr>
+<td>Strong but brittle</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">mildly off</td>
+<td style="text-align: right;">92.0</td>
+<td style="text-align: right;">9.7</td>
+<td style="text-align: right;">80.2 (69.4)</td>
+<td style="text-align: right;">2.09</td>
+<td style="text-align: right;">2.07</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7.8</td>
+</tr>
+<tr>
+<td>Rare large flips</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">1.22ᵃ</td>
+<td style="text-align: right;">mildly off</td>
+<td style="text-align: right;">75.0</td>
+<td style="text-align: right;">21.1</td>
+<td style="text-align: right;">51.9 (29.0)</td>
+<td style="text-align: right;">3.35</td>
+<td style="text-align: right;">3.28</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">9.7</td>
+</tr>
+<tr>
+<td>Invariant (null check)</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">calibrated</td>
+<td style="text-align: right;">75.0</td>
+<td style="text-align: right;">21.7</td>
+<td style="text-align: right;">52.7 (31.6)</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+</tbody>
+</table>
+<p>ᵃ Standard deviation of the two-component mixture.</p>
+<h3 id="52-design">5.2 Design</h3>
+<p>The main design simulates 1,000 runs of each of the six non-null models on 1,000 problems (50 per cell), seven versions and four samples per prompt: 28,000 responses per run. A design study varies the number of problems (200 or 1,000) and of samples per prompt (2, 4 or 8) for the steady and brittle models, 500 runs per size. The invariant model is run 1,000 times at 1,000 × 4 and 200 × 2. Every run applies every estimator in Section 4, with 200 bootstrap resamples for calibration; the mixed model is fitted in the first 500 runs of each model at the main size. In all, 13,000 runs. Each run's random numbers are seeded by model, size and run number.</p>
+<p>The true value of every estimand comes from a separate Monte Carlo draw of 2,000,000 problems per model, using the exact expressions in \(p_{iv}\) (for example \(\mathrm{E}[2p(1-p)]\) for κ and \(\mathrm{E}[(p_{it} - p_{i0})^2]\) for φ), so its error is negligible beside the study's. Performance measures follow Morris, White and Crowther (2019): bias and its Monte Carlo standard error, the empirical standard error, the ratio of the mean model-based standard error to the empirical one, coverage of nominal 95% intervals with its Monte Carlo standard error (about 0.7 points at 1,000 runs), and the rejection rate of each test at the 5% level.</p>
+<h2 id="6-results">6. Results</h2>
+<h3 id="61-what-accuracy-does-not-show">6.1 What accuracy does not show</h3>
+<figure class="paper-figure"><img alt="Six simulated models on five measures." src="figures/fig1_profiles.png" /><figcaption>Figure 1. True values (markers) and the middle 95% of estimates from 1,000 simulated runs (bars) for six models on five measures. Five of the models have the same accuracy.</figcaption></figure>
+<p>Figure 1 shows the point of the exercise. On accuracy, five of the six models cannot be told apart. On the other four measures they can, and the estimates are precise enough to tell them apart in a single run: the brittle model flips 5.37% of its answers when a problem is reworded and the steady one 0.59%; the erratic model's samples disagree 32.9% of the time, against 22.2% for the steady one, because its problems are more uniformly near the edge of its ability (\(\sigma_b = 0.6\)); the overconfident model's calibration error is 22.4 points; and the rare-large-flips model gives the old answer to 15% of edited twins.</p>
+<p>The gap between pass^4 and accuracy to the fourth power makes the same point about difficulty. For the steady model, four samples are all correct 50.7% of the time, not the 28.9% that its accuracy would suggest, because its failures are concentrated on problems it rarely solves (Table 1). For the erratic model, with difficulty spread more evenly, the two are closer: 37.4% and 27.6%.</p>
+<h3 id="62-error-bars-problems-not-responses-are-the-unit">6.2 Error bars: problems, not responses, are the unit</h3>
+<p><strong>Table 2.</strong> Coverage (%) of nominal 95% intervals for accuracy when every response is treated as independent and with problems as the unit; the ratio of the widths of the two intervals for accuracy over all wordings; and bias (percentage points) and coverage of the disagreement κ and of pass^4. Main design.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Accuracy, original: coverage (independent / problems)</th>
+<th style="text-align: right;">Accuracy, all six wordings: coverage (independent / problems)</th>
+<th style="text-align: right;">Width ratio</th>
+<th style="text-align: right;">κ bias, points (plug-in / unbiased)</th>
+<th style="text-align: right;">κ coverage</th>
+<th style="text-align: right;">pass^4 bias, points (acc^4 / unbiased)</th>
+<th style="text-align: right;">pass^4 coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steady</td>
+<td style="text-align: right;">80.8 / 94.8</td>
+<td style="text-align: right;">47.2 / 95.0</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">−5.54 / +0.02</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">−21.8 / −0.02</td>
+<td style="text-align: right;">95.1</td>
+</tr>
+<tr>
+<td>Brittle</td>
+<td style="text-align: right;">79.7 / 95.6</td>
+<td style="text-align: right;">52.8 / 95.3</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">−5.07 / +0.03</td>
+<td style="text-align: right;">96.4</td>
+<td style="text-align: right;">−23.7 / 0.00</td>
+<td style="text-align: right;">95.8</td>
+</tr>
+<tr>
+<td>Erratic</td>
+<td style="text-align: right;">93.9 / 97.4</td>
+<td style="text-align: right;">82.8 / 99.2</td>
+<td style="text-align: right;">2.1</td>
+<td style="text-align: right;">−8.25 / −0.01</td>
+<td style="text-align: right;">98.5</td>
+<td style="text-align: right;">−9.7 / +0.02</td>
+<td style="text-align: right;">99.1</td>
+</tr>
+<tr>
+<td>Overconfident</td>
+<td style="text-align: right;">84.4 / 95.5</td>
+<td style="text-align: right;">47.2 / 95.9</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">−5.55 / 0.00</td>
+<td style="text-align: right;">94.9</td>
+<td style="text-align: right;">−21.8 / −0.04</td>
+<td style="text-align: right;">95.3</td>
+</tr>
+<tr>
+<td>Strong but brittle</td>
+<td style="text-align: right;">83.0 / 95.6</td>
+<td style="text-align: right;">56.4 / 96.0</td>
+<td style="text-align: right;">2.7</td>
+<td style="text-align: right;">−2.44 / −0.01</td>
+<td style="text-align: right;">96.8</td>
+<td style="text-align: right;">−10.8 / +0.03</td>
+<td style="text-align: right;">97.0</td>
+</tr>
+<tr>
+<td>Rare large flips</td>
+<td style="text-align: right;">80.6 / 95.8</td>
+<td style="text-align: right;">48.7 / 94.2</td>
+<td style="text-align: right;">3.1</td>
+<td style="text-align: right;">−5.27 / +0.01</td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">−22.9 / −0.01</td>
+<td style="text-align: right;">95.4</td>
+</tr>
+</tbody>
+</table>
+<p>Treating responses as independent gave intervals for accuracy on the original wording that covered in 80–94% of runs, and for accuracy over all six wordings in 47–83% (Table 2, Figure 2). Six wordings of one problem add little information about the population of problems, so pooling them sixfold overstates precision most. The problem-clustered intervals were 2.1 to 3.3 times as wide and covered in 94.2–97.4% of runs, except for the erratic model's accuracy over all wordings, where coverage was 99.2%. That excess is a property of the benchmark's design, not of the estimator: problems are allocated equally to the 20 family-and-level cells, so the differences between cells, which the clustered variance counts, do not vary from run to run. They matter only when the variation between problems within a cell is small, as it is for the erratic model; a variance computed within cells would remove it.</p>
+<p>The plug-in estimate of κ was biased by about −25% for every model, as Section 4.3 predicts for four samples; the U-statistic was unbiased with coverage near 95%. The accuracy-based approximation to pass^4 understated it by 10 to 24 points; the unbiased estimator had no detectable bias.</p>
+<figure class="paper-figure"><img alt="Coverage of intervals that treat responses as independent and of intervals with problems as the unit." src="figures/fig3_inference.png" /><figcaption>Figure 2. Left: coverage of nominal 95% intervals, responses treated as independent (hollow) and problems as the unit (filled). Right: for the calibrated steady model, how often Spiegelhalter's test rejects and how often the bootstrap interval for CE₂ excludes zero.</figcaption></figure>
+<h3 id="63-flip-rates-separating-rewording-from-sampling">6.3 Flip rates: separating rewording from sampling</h3>
+<p><strong>Table 3.</strong> The excess flip rate φ (percent of problems), its bias in percentage points with Monte Carlo SE, the ratio of model to empirical standard error, and coverage; the mean one-sample flip rate; the hidden sensitivity h and how often its test rejects at 5%; and the systematic shift Δ (percentage points) with coverage. Main design; averages over the five rewordings.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">φ, %</th>
+<th style="text-align: right;">φ bias, points (MC SE)</th>
+<th style="text-align: right;">SE ratio</th>
+<th style="text-align: right;">φ coverage</th>
+<th style="text-align: right;">One-sample flip rate, %</th>
+<th style="text-align: right;">h, %</th>
+<th style="text-align: right;">Test of h rejects, %</th>
+<th style="text-align: right;">Δ, points</th>
+<th style="text-align: right;">Δ coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steady</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">+0.013 (0.008)</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">94.4</td>
+<td style="text-align: right;">22.6</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">73.1</td>
+<td style="text-align: right;">−2.01</td>
+<td style="text-align: right;">94.9</td>
+</tr>
+<tr>
+<td>Brittle</td>
+<td style="text-align: right;">5.37</td>
+<td style="text-align: right;">+0.019 (0.012)</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">95.9</td>
+<td style="text-align: right;">25.6</td>
+<td style="text-align: right;">5.31</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">−1.83</td>
+<td style="text-align: right;">94.8</td>
+</tr>
+<tr>
+<td>Erratic</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">−0.011 (0.009)</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">95.3</td>
+<td style="text-align: right;">33.2</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">83.9</td>
+<td style="text-align: right;">−2.98</td>
+<td style="text-align: right;">95.4</td>
+</tr>
+<tr>
+<td>Overconfident</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">−0.003 (0.008)</td>
+<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">94.8</td>
+<td style="text-align: right;">22.5</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">72.0</td>
+<td style="text-align: right;">−2.00</td>
+<td style="text-align: right;">94.8</td>
+</tr>
+<tr>
+<td>Strong but brittle</td>
+<td style="text-align: right;">2.09</td>
+<td style="text-align: right;">−0.007 (0.008)</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">95.8</td>
+<td style="text-align: right;">11.5</td>
+<td style="text-align: right;">2.07</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">−0.87</td>
+<td style="text-align: right;">95.4</td>
+</tr>
+<tr>
+<td>Rare large flips</td>
+<td style="text-align: right;">3.35</td>
+<td style="text-align: right;">+0.010 (0.012)</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">94.8</td>
+<td style="text-align: right;">24.2</td>
+<td style="text-align: right;">3.28</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">−1.92</td>
+<td style="text-align: right;">94.6</td>
+</tr>
+<tr>
+<td>Invariant (null check)</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">+0.003 (0.007)</td>
+<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">21.6</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">3.7</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">94.9</td>
+</tr>
+</tbody>
+</table>
+<p>The one-sample flip rate was between 11.5% and 33.2% for the six models, and 21.6% for the invariant model, whose wordings change nothing (Table 3, Figure 3). It ranked the erratic model, which is barely sensitive to wording, as the most sensitive of all. Its expectation, \(\varphi + (\kappa_0 + \kappa_t)/2\), is dominated by the sampling term, so it measures how often the model's answers are a coin flip, not how much they depend on wording.</p>
+<figure class="paper-figure"><img alt="The one-sample flip rate split into the excess flip rate and the sampling disagreement." src="figures/fig2_flip_rates.png" /><figcaption>Figure 3. The mean one-sample flip rate of each model (bar length) and its two parts: the excess flip rate φ that rewording causes (coloured) and the disagreement that two samples of the same prompt would show anyway (grey).</figcaption></figure>
+<p>The unbiased estimator of φ had no detectable bias for any model (the largest, +0.019 points, is within two Monte Carlo standard errors), model-based standard errors within 4% of the empirical ones, and coverage of 94.4–95.9%. For the invariant model, whose true φ is zero, coverage was 96.0%. Almost all of each model's φ is hidden sensitivity: the systematic shifts of the simulated rewordings lower accuracy by 1 to 3 points on average, so the squared shifts account for only 0.02 to 0.16 points of φ (the difference between its column and h's), and h carries the rest. A study that looked only at the change in accuracy under rewording would have rated the brittle model (−1.83 points) as more robust than the steady one (−2.01 points), while it flips nine times as many answers.</p>
+<p>The test of \(h = 0\) held its size: it rejected in 3.7% of runs for the invariant model at 1,000 problems × 4 samples, and 4.2% at 200 × 2. It detected the brittle, strong and rare-large-flips models in every run, and the steady and overconfident models, whose hidden sensitivity is half a point, in 73.1% and 72.0% of runs.</p>
+<h3 id="64-calibration">6.4 Calibration</h3>
+<p><strong>Table 4.</strong> Calibration. CE₂ and ECE₁₅ in percentage points; the mean of the debiased CE₂ estimate with an independent-response and a problem-clustered variance; coverage (%) of bootstrap intervals that resample responses or problems; and how often Spiegelhalter's test rejects at 5% with each variance.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">CE₂, points</th>
+<th style="text-align: right;">ECE₁₅, mean (truth)</th>
+<th style="text-align: right;">CE₂ estimate, mean (independent / problems)</th>
+<th style="text-align: right;">CE₂ interval coverage (independent / problems)</th>
+<th style="text-align: right;">Spiegelhalter rejects, % (independent / problems)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steady</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.53 (0.03)</td>
+<td style="text-align: right;">1.80 / 0.57</td>
+<td style="text-align: right;">1.7 / 83.8</td>
+<td style="text-align: right;">54.2 / 5.5</td>
+</tr>
+<tr>
+<td>Brittle</td>
+<td style="text-align: right;">10.25</td>
+<td style="text-align: right;">6.80 (6.75)</td>
+<td style="text-align: right;">10.23 / 10.23</td>
+<td style="text-align: right;">80.2 / 94.2</td>
+<td style="text-align: right;">99.8 / 99.5</td>
+</tr>
+<tr>
+<td>Erratic</td>
+<td style="text-align: right;">5.45</td>
+<td style="text-align: right;">5.29 (5.26)</td>
+<td style="text-align: right;">5.43 / 5.42</td>
+<td style="text-align: right;">87.2 / 93.2</td>
+<td style="text-align: right;">100.0 / 100.0</td>
+</tr>
+<tr>
+<td>Overconfident</td>
+<td style="text-align: right;">22.38</td>
+<td style="text-align: right;">17.44 (17.41)</td>
+<td style="text-align: right;">22.39 / 22.38</td>
+<td style="text-align: right;">62.5 / 94.5</td>
+<td style="text-align: right;">100.0 / 100.0</td>
+</tr>
+<tr>
+<td>Strong but brittle</td>
+<td style="text-align: right;">7.84</td>
+<td style="text-align: right;">3.57 (3.59)</td>
+<td style="text-align: right;">7.80 / 7.79</td>
+<td style="text-align: right;">74.4 / 94.4</td>
+<td style="text-align: right;">100.0 / 100.0</td>
+</tr>
+<tr>
+<td>Rare large flips</td>
+<td style="text-align: right;">9.72</td>
+<td style="text-align: right;">6.50 (6.47)</td>
+<td style="text-align: right;">9.71 / 9.70</td>
+<td style="text-align: right;">74.7 / 93.6</td>
+<td style="text-align: right;">100.0 / 99.2</td>
+</tr>
+<tr>
+<td>Invariant (null check)</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.66 (0.03)</td>
+<td style="text-align: right;">3.62 / 0.87</td>
+<td style="text-align: right;">0.0 / 44.2</td>
+<td style="text-align: right;">54.9 / 4.8</td>
+</tr>
+</tbody>
+</table>
+<p>For the five miscalibrated models both debiased estimates were essentially unbiased, but the bootstrap that resamples responses gave intervals that covered in only 62–87% of runs; resampling problems, 93.2–94.5% (Table 4). The usual \(\mathrm{ECE}_{15}\) is a different quantity, an L1 error in coarser bins, and for the miscalibrated models its plug-in estimate was close to its own truth.</p>
+<p>The calibrated models show what goes wrong near zero. For the steady model the plug-in \(\mathrm{ECE}_{15}\) averaged 1.53 points against a truth of 0.03, and the independent-response debiased CE₂ averaged 1.80: subtracting an independent-response variance removes too little of the noise when responses are clustered. Spiegelhalter's test with that variance called the calibrated steady model miscalibrated in 54.2% of runs; with problems as clusters, 5.5% (Figure 2). The same held for the invariant model (54.9% and 4.8%). The clustered CE₂ was close to zero on average (0.57 points), but its bootstrap interval excluded zero in 16.2% of runs for the steady model and 55.8% for the invariant one, whose confidence takes only 20 values, one per cell, so that each bin holds all the responses of 50 problems. A percentile bootstrap is not valid when the truth is on the boundary of the parameter space; the interval measures how miscalibrated a model is once it is, and the clustered Spiegelhalter test is the one to ask whether it is.</p>
+<h3 id="65-how-big-an-evaluation">6.5 How big an evaluation?</h3>
+<p><strong>Table 5.</strong> Precision and power by the number of problems and of samples per prompt. Empirical standard errors in percentage points; 500 runs per size (1,000 at 1,000 × 4 and for the invariant model).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Problems</th>
+<th style="text-align: right;">Samples per prompt</th>
+<th style="text-align: right;">Responses</th>
+<th style="text-align: right;">Accuracy: empirical SE, points</th>
+<th style="text-align: right;">φ: empirical SE, points</th>
+<th style="text-align: right;">φ coverage</th>
+<th style="text-align: right;">Test of h rejects, %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steady</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2,800</td>
+<td style="text-align: right;">2.30</td>
+<td style="text-align: right;">1.243</td>
+<td style="text-align: right;">94.2</td>
+<td style="text-align: right;">10.0</td>
+</tr>
+<tr>
+<td>Steady</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5,600</td>
+<td style="text-align: right;">2.16</td>
+<td style="text-align: right;">0.517</td>
+<td style="text-align: right;">96.2</td>
+<td style="text-align: right;">21.2</td>
+</tr>
+<tr>
+<td>Steady</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">11,200</td>
+<td style="text-align: right;">2.05</td>
+<td style="text-align: right;">0.289</td>
+<td style="text-align: right;">93.6</td>
+<td style="text-align: right;">62.0</td>
+</tr>
+<tr>
+<td>Steady</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">14,000</td>
+<td style="text-align: right;">1.15</td>
+<td style="text-align: right;">0.509</td>
+<td style="text-align: right;">95.4</td>
+<td style="text-align: right;">21.0</td>
+</tr>
+<tr>
+<td>Steady</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">28,000</td>
+<td style="text-align: right;">1.03</td>
+<td style="text-align: right;">0.241</td>
+<td style="text-align: right;">94.4</td>
+<td style="text-align: right;">73.1</td>
+</tr>
+<tr>
+<td>Steady</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">56,000</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">0.125</td>
+<td style="text-align: right;">95.4</td>
+<td style="text-align: right;">99.8</td>
+</tr>
+<tr>
+<td>Brittle</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2,800</td>
+<td style="text-align: right;">2.70</td>
+<td style="text-align: right;">1.444</td>
+<td style="text-align: right;">93.4</td>
+<td style="text-align: right;">98.4</td>
+</tr>
+<tr>
+<td>Brittle</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5,600</td>
+<td style="text-align: right;">2.46</td>
+<td style="text-align: right;">0.885</td>
+<td style="text-align: right;">94.0</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>Brittle</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">11,200</td>
+<td style="text-align: right;">2.09</td>
+<td style="text-align: right;">0.715</td>
+<td style="text-align: right;">94.4</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>Brittle</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">14,000</td>
+<td style="text-align: right;">1.11</td>
+<td style="text-align: right;">0.646</td>
+<td style="text-align: right;">94.2</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>Brittle</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">28,000</td>
+<td style="text-align: right;">1.03</td>
+<td style="text-align: right;">0.385</td>
+<td style="text-align: right;">95.9</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>Brittle</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">56,000</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">0.311</td>
+<td style="text-align: right;">94.2</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>Invariant (null check)</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2,800</td>
+<td style="text-align: right;">2.49</td>
+<td style="text-align: right;">1.164</td>
+<td style="text-align: right;">94.6</td>
+<td style="text-align: right;">4.2</td>
+</tr>
+<tr>
+<td>Invariant (null check)</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">28,000</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">0.216</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">3.7</td>
+</tr>
+</tbody>
+</table>
+<p>Problems and samples buy different things (Table 5, Figure 4). Accuracy's standard error is set mostly by the number of problems: for the steady model it was 1.15 points with 1,000 problems × 2 samples and 2.05 with 200 × 8, a design with fewer problems and almost as many responses. Hidden sensitivity is the opposite when it is small. The correction terms in \(\hat f\) and \(\hat h\) are variances of \(\hat p\), which shrink with the number of samples, not of problems: the test detected the steady model's half-point of hidden sensitivity in 62.0% of runs with 200 problems × 8 samples but only 21.0% with 1,000 × 2, and in 99.8% with 1,000 × 8. A large sensitivity such as the brittle model's was detected in every run by every design above 200 × 2, and the precision of its φ depended on problems at least as much as on samples (0.646 points at 1,000 × 2, 0.715 at 200 × 8). Coverage of φ stayed between 93 and 97% at every size.</p>
+<figure class="paper-figure"><img alt="Precision of φ and power of the test of hidden sensitivity by run size." src="figures/fig4_design.png" /><figcaption>Figure 4. Left: empirical standard error of φ. Right: how often the test of hidden sensitivity rejects; crosses are the invariant model, for which the nominal rate is 5%.</figcaption></figure>
+<h3 id="66-the-log-odds-scale">6.6 The log-odds scale</h3>
+<p><strong>Table 6.</strong> The mixed model's estimate of the log-odds sensitivity \(\sigma_u\): bias with Monte Carlo SE, ratio of the mean model-based and sandwich standard errors to the empirical one (on the log scale), and coverage; bias and coverage of \(\sigma_b\); and the range of coverage of the five systematic effects \(\gamma\). 500 runs per model, main design.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">σ_u</th>
+<th style="text-align: right;">Mean estimate</th>
+<th style="text-align: right;">Bias (MC SE)</th>
+<th style="text-align: right;">SE ratio (model / sandwich)</th>
+<th style="text-align: right;">Coverage (model / sandwich)</th>
+<th style="text-align: right;">σ_b bias</th>
+<th style="text-align: right;">σ_b coverage</th>
+<th style="text-align: right;">γ coverage, range over 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steady</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.343</td>
+<td style="text-align: right;">−0.007 (0.003)</td>
+<td style="text-align: right;">1.04 / 1.03</td>
+<td style="text-align: right;">96.2 / 96.0</td>
+<td style="text-align: right;">−0.017</td>
+<td style="text-align: right;">91.8</td>
+<td style="text-align: right;">93.6–96.2</td>
+</tr>
+<tr>
+<td>Brittle</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">1.297</td>
+<td style="text-align: right;">−0.003 (0.002)</td>
+<td style="text-align: right;">1.05 / 1.04</td>
+<td style="text-align: right;">97.2 / 96.8</td>
+<td style="text-align: right;">−0.023</td>
+<td style="text-align: right;">94.0</td>
+<td style="text-align: right;">94.6–96.4</td>
+</tr>
+<tr>
+<td>Erratic</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.344</td>
+<td style="text-align: right;">−0.006 (0.002)</td>
+<td style="text-align: right;">0.97 / 0.97</td>
+<td style="text-align: right;">95.0 / 94.8</td>
+<td style="text-align: right;">−0.011</td>
+<td style="text-align: right;">93.0</td>
+<td style="text-align: right;">95.0–96.2</td>
+</tr>
+<tr>
+<td>Overconfident</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.344</td>
+<td style="text-align: right;">−0.006 (0.003)</td>
+<td style="text-align: right;">0.98 / 0.98</td>
+<td style="text-align: right;">94.6 / 95.0</td>
+<td style="text-align: right;">−0.015</td>
+<td style="text-align: right;">91.2</td>
+<td style="text-align: right;">93.4–96.4</td>
+</tr>
+<tr>
+<td>Strong but brittle</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">1.298</td>
+<td style="text-align: right;">−0.002 (0.003)</td>
+<td style="text-align: right;">1.01 / 1.01</td>
+<td style="text-align: right;">95.2 / 95.2</td>
+<td style="text-align: right;">−0.037</td>
+<td style="text-align: right;">90.2</td>
+<td style="text-align: right;">93.4–95.4</td>
+</tr>
+<tr>
+<td>Rare large flips</td>
+<td style="text-align: right;">1.22</td>
+<td style="text-align: right;">0.979</td>
+<td style="text-align: right;">−0.244 (0.002)</td>
+<td style="text-align: right;">0.82 / 0.97</td>
+<td style="text-align: right;">0.0 / 0.0</td>
+<td style="text-align: right;">−0.009</td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">93.6–96.0</td>
+</tr>
+</tbody>
+</table>
+<p>Where the model is correctly specified, \(\hat\sigma_u\) was nearly unbiased (at most −0.007 on values of 0.35 and 1.30), its standard errors matched the empirical ones, and its intervals covered in 94.6–97.2% of runs (Table 6). The problem-level standard deviation \(\sigma_b\) was slightly underestimated, by 0.01 to 0.04, the familiar downward bias of maximum likelihood for variance components, and its coverage was 90.2–95.6%; the systematic effects \(\gamma\) covered in 93.4–96.4%.</p>
+<p>When sensitivity comes in rare large jumps, the normal model is wrong, and its estimate converged to 0.98, not to the mixture's standard deviation of 1.22; coverage was 0.0% (Figure 5, left). The sandwich standard error corrected the spread of the estimate (ratio 0.97 against 0.82) but not its target. The excess flip rate, which assumes nothing about the distribution of \(u\), stayed unbiased for that model. The two measures are complements: \(\sigma_u\) is a model-based summary that compares models of different strength, and φ is a model-free description of how often answers change.</p>
+<figure class="paper-figure"><img alt="Mixed-model estimates of the log-odds sensitivity, and the excess flip rate against accuracy for two values of it." src="figures/fig5_logit_scale.png" /><figcaption>Figure 5. Left: the mixed model's estimates of \(\sigma_u\) in each run, with the truth. Right: the true excess flip rate of models like the brittle one across abilities, for the steady and brittle models' \(\sigma_u\); markers are the six models.</figcaption></figure>
+<p>Figure 5 (right) shows why a model-free flip rate alone would mislead a comparison of models. The brittle and strong-but-brittle models have the same log-odds sensitivity, \(\sigma_u = 1.3\), but the stronger one flips 2.09% of its answers against 5.37%, 2.6 times fewer, because at 92.0% accuracy few of its problems sit where a shift in log-odds changes the answer. At a fixed \(\sigma_u\), the flip rate rises to a peak near 50% accuracy and falls on either side. A newer, stronger model that flips fewer answers has not necessarily become less sensitive to wording; it may only have moved more problems out of reach of the shift.</p>
+<h3 id="67-an-example-report">6.7 An example report</h3>
+<p>The repository includes 5,600 responses (4 to each of the 1,400 lite prompts) written by the simulated brittle model, as text in the format a real model would produce, so that the scorer and the browser auditor can be tried. The package scored them in 0.15 seconds: accuracy 75.0% (95% interval 70.4 to 79.6), excess flip rate 6.66% (4.82 to 8.51; truth 5.37), a one-sample flip rate of 29.5%, hidden sensitivity with \(p = 5e-13\), and CE₂ 10.8 points (truth 10.3). The mixed model, fitted in 2.6 seconds, gave \(\hat\sigma_u = 1.47\) (1.28 to 1.69; truth 1.30). With 200 problems the intervals are wide, as Table 5 predicts, but every one contained the truth.</p>
+<h3 id="68-computing-time">6.8 Computing time</h3>
+<p>On one of 11 worker processes, all the moment estimators of Sections 4.2 to 4.5 took 0.017 seconds per run of 28,000 responses, calibration with 200 bootstrap resamples 1.6 seconds, and the mixed model 20 seconds (69 iterations on average). The whole study used 21.1 CPU hours (3.0 hours of wall time). The cost of an evaluation is the model's, not the statistics'.</p>
+<h2 id="7-discussion-and-limitations">7. Discussion and limitations</h2>
+<p>The framework rests on two ideas that are old in statistics and rare in model evaluation: that the unit of replication is the problem, not the response, and that a quantity measured with noise should be corrected for the noise before it is compared across models. Applied to flip rates, the second idea changes the conclusion, not just the error bar: the one-sample flip rate ranked a model that is barely sensitive to wording as the most sensitive of six. Applied to calibration, the first idea is the difference between a test that holds its level and one that rejects a calibrated model more often than not.</p>
+<p>The limits are as important.</p>
+<ul>
+<li><strong>Simulated models only.</strong> No real language model was evaluated. The simulation can show that an estimator recovers a truth it defines; it cannot show that real models behave like any of the profiles. Real models may have sensitivity that depends on the problem family, confidence that depends on the reasoning text, or samples that are not independent given the prompt (for example with caching or low temperatures), and each would change some results. The scorer runs on real responses; applying it to several open and commercial models, with the same problems and run sizes, is the next step.</li>
+<li><strong>Templated language.</strong> The rewordings come from templates, so they are milder and more regular than the variation in real users' wording. They test whether a model's answer survives changes that certainly should not matter, which is a lower bound on the sensitivity a deployment will see.</li>
+<li><strong>A narrow slice of reasoning.</strong> Four families of arithmetic and logic word problems with short answers. The estimators apply to any benchmark with several versions of each problem and binary scores; the benchmark itself does not measure reasoning in general.</li>
+<li><strong>Problems as a sample.</strong> The standard errors describe variation over fresh draws of problems from the generator. With a fixed, stratified benchmark they are conservative where the strata differ more than the problems within them, as for the erratic model.</li>
+<li><strong>Boundaries and rare events.</strong> Bootstrap intervals for CE₂ are not valid at zero, and Wald intervals for rare proportions with few problems undercover: the invariant model's 2% stale rate was covered in 88.9% of runs at 200 × 2.</li>
+<li><strong>The mixed model's normality.</strong> \(\sigma_u\) summarises sensitivity well when wording effects are roughly normal and can be misleading when they are not. Comparing it with φ, or fitting a mixture, is a check.</li>
+<li><strong>Five rewordings, five tests.</strong> Per-rewording tests multiply the chance of a false alarm; the averaged test avoids that, and per-rewording results should be adjusted, for example by the false discovery rate procedure of Benjamini and Hochberg (1995).</li>
+</ul>
+<h2 id="8-recommendations">8. Recommendations</h2>
+<p><strong>For anyone who evaluates language models</strong></p>
+<ol>
+<li>Report problems, not responses, as the unit of every standard error and test. Treating responses as independent gave "95%" intervals that covered as rarely as 47% of the time.</li>
+<li>Sample each prompt more than once: at least twice, preferably four times. Report the disagreement κ and pass^k with their unbiased estimators alongside accuracy; the plug-in κ is biased by \(1/n\) and accuracy to the k-th power is not pass^k.</li>
+<li>Measure wording sensitivity with several wordings of the same problems, and report the excess flip rate φ, its hidden part h and the test of \(h = 0\). Never report a flip rate from one sample per wording; it measures sampling noise.</li>
+<li>Include minimally edited twins and report the stale-answer rate. A model that answers an edited problem with the old answer is matching, not reasoning.</li>
+<li>For stated confidence, report the debiased CE₂ with an interval that resamples problems, and test calibration with the problem-clustered Spiegelhalter test. Do not read a small plug-in ECE as evidence of calibration, or a non-zero one as evidence against it.</li>
+<li>Plan the run (Table 5): problems buy precision for accuracy; samples per prompt buy power to detect small sensitivity.</li>
+<li>Compare models of different strength on \(\sigma_u\) as well as φ: a lower flip rate in a stronger model is not by itself evidence of lower sensitivity.</li>
+<li>Draw a private copy of the benchmark for any evaluation whose result matters, so that the problems cannot have been seen in training.</li>
+</ol>
+<p><strong>For organisations that buy, deploy, regulate or invest in language models</strong></p>
+<p>Ask for evaluations that report, with problem-level error bars: how often answers change under rewording that should not matter, how often repeated samples agree and all k are right, how often edited problems get stale answers, and whether stated confidence is calibrated. A single accuracy number, and especially a comparison of two accuracy numbers without a paired, problem-level test, is not evidence that one model reasons more reliably than another.</p>
+<h2 id="9-reproducibility">9. Reproducibility</h2>
+<p>Everything in this paper is produced by the code in the repository from fixed seeds. <code>python experiments/run_study.py</code> runs the simulation; <code>summarize.py</code>, <code>export_demo.py</code>, <code>make_figures.py</code>, <code>build_paper.py</code> and <code>build_site.py</code> turn its output into the tables, figures, this paper and the website, filling every number in the text from the results. The package <code>flipaudit</code> scores a responses file from the command line (<code>python -m flipaudit score</code>) and has a test suite and a smoke test that run on every change. The benchmark files' SHA-256 checksums are listed in the datasheet; the full benchmark's is <code>308e91e8b1e18892ead891a41335f681478966612e4bc4b011f6f653d457889f</code>. Software: Python 3.15, NumPy 2.5, SciPy 1.18 and pandas 3.1.</p>
+<p><strong>Use of AI tools.</strong> Code, text and figures were drafted with the help of an AI assistant and checked by the author, who takes responsibility for the content.</p>
+<h2 id="references">References</h2>
+<p>Adero, V. O. (2026). <em>Right answer, wrong reasoning: estimating how often correct answers rest on invalid reasoning, with imperfect verifiers and a small expert audit.</em> Working paper. https://doi.org/10.5281/zenodo.25578292</p>
+<p>Benjamini, Y., and Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. <em>Journal of the Royal Statistical Society, Series B</em>, 57(1), 289–300.</p>
+<p>Breslow, N. E., and Clayton, D. G. (1993). Approximate inference in generalized linear mixed models. <em>Journal of the American Statistical Association</em>, 88(421), 9–25.</p>
+<p>Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. <em>Monthly Weather Review</em>, 78(1), 1–3.</p>
+<p>Card, D., Henderson, P., Khandelwal, U., Jia, R., Mahowald, K., and Jurafsky, D. (2020). With little power comes great responsibility. In <em>Proceedings of EMNLP 2020</em>.</p>
+<p>Chen, M., et al. (2021). Evaluating large language models trained on code. arXiv:2107.03374.</p>
+<p>Cobbe, K., et al. (2021). Training verifiers to solve math word problems. arXiv:2110.14168.</p>
+<p>Dror, R., Baumer, G., Shlomov, S., and Reichart, R. (2018). The hitchhiker's guide to testing statistical significance in natural language processing. In <em>Proceedings of ACL 2018</em>.</p>
+<p>Embretson, S. E., and Reise, S. P. (2000). <em>Item Response Theory for Psychologists.</em> Lawrence Erlbaum.</p>
+<p>Gebru, T., Morgenstern, J., Vecchione, B., Wortman Vaughan, J., Wallach, H., Daumé III, H., and Crawford, K. (2021). Datasheets for datasets. <em>Communications of the ACM</em>, 64(12), 86–92.</p>
+<p>Guo, C., Pleiss, G., Sun, Y., and Weinberger, K. Q. (2017). On calibration of modern neural networks. In <em>Proceedings of ICML 2017</em>.</p>
+<p>Hoeffding, W. (1948). A class of statistics with asymptotically normal distribution. <em>Annals of Mathematical Statistics</em>, 19(3), 293–325.</p>
+<p>Kadavath, S., et al. (2022). Language models (mostly) know what they know. arXiv:2207.05221.</p>
+<p>Kish, L. (1965). <em>Survey Sampling.</em> Wiley.</p>
+<p>Kumar, A., Liang, P., and Ma, T. (2019). Verified uncertainty calibration. In <em>Advances in Neural Information Processing Systems 32</em>.</p>
+<p>Liang, K.-Y., and Zeger, S. L. (1986). Longitudinal data analysis using generalized linear models. <em>Biometrika</em>, 73(1), 13–22.</p>
+<p>Miller, E. (2024). Adding error bars to evals: a statistical approach to language model evaluations. arXiv:2411.00640.</p>
+<p>Mirzadeh, I., Alizadeh, K., Shahrokhi, H., Tuzel, O., Bengio, S., and Farajtabar, M. (2024). GSM-Symbolic: understanding the limitations of mathematical reasoning in large language models. arXiv:2410.05229.</p>
+<p>Morris, T. P., White, I. R., and Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. <em>Statistics in Medicine</em>, 38(11), 2074–2102.</p>
+<p>Murphy, A. H. (1973). A new vector partition of the probability score. <em>Journal of Applied Meteorology</em>, 12(4), 595–600.</p>
+<p>Naeini, M. P., Cooper, G. F., and Hauskrecht, M. (2015). Obtaining well calibrated probabilities using Bayesian binning. In <em>Proceedings of AAAI 2015</em>.</p>
+<p>Pinheiro, J. C., and Bates, D. M. (1995). Approximations to the log-likelihood function in the nonlinear mixed-effects model. <em>Journal of Computational and Graphical Statistics</em>, 4(1), 12–35.</p>
+<p>Polo, F. M., Weber, L., Choshen, L., Sun, Y., Xu, G., and Yurochkin, M. (2024). tinyBenchmarks: evaluating LLMs with fewer examples. In <em>Proceedings of ICML 2024</em>.</p>
+<p>Ribeiro, M. T., Wu, T., Guestrin, C., and Singh, S. (2020). Beyond accuracy: behavioral testing of NLP models with CheckList. In <em>Proceedings of ACL 2020</em>.</p>
+<p>Rizopoulos, D. (2012). Fast fitting of joint models for longitudinal and event time data using a pseudo-adaptive Gaussian quadrature rule. <em>Computational Statistics &amp; Data Analysis</em>, 56(3), 491–501.</p>
+<p>Sclar, M., Choi, Y., Tsvetkov, Y., and Suhr, A. (2024). Quantifying language models' sensitivity to spurious features in prompt design or: how I learned to start worrying about prompt formatting. In <em>Proceedings of ICLR 2024</em>.</p>
+<p>Shi, F., Chen, X., Misra, K., Scales, N., Dohan, D., Chi, E., Schärli, N., and Zhou, D. (2023). Large language models can be easily distracted by irrelevant context. In <em>Proceedings of ICML 2023</em>.</p>
+<p>Spiegelhalter, D. J. (1986). Probabilistic prediction in patient management and clinical trials. <em>Statistics in Medicine</em>, 5(5), 421–433.</p>
+<p>Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A., and Zhou, D. (2023). Self-consistency improves chain of thought reasoning in language models. In <em>Proceedings of ICLR 2023</em>.</p>
+<p>Xiong, M., Hu, Z., Lu, X., Li, Y., Fu, J., He, J., and Hooi, B. (2024). Can LLMs express their uncertainty? An empirical evaluation of confidence elicitation in LLMs. In <em>Proceedings of ICLR 2024</em>.</p>
+<p>Yao, S., Shinn, N., Razavi, P., and Narasimhan, K. (2024). τ-bench: a benchmark for tool-agent-user interaction in real-world domains. arXiv preprint.</p>
+  </article>
+  <div class="publication-links"><a href="https://github.com/AderoVick/beyond-accuracy">GitHub</a><a href="paper.pdf">PDF</a><a href="citation.bib" download>BibTeX</a></div>
+</main>
+<footer>
+  <div class="wrap">© 2026 <a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero</a>. Text CC BY 4.0, code MIT. · <a href="source.zip" download>Source (ZIP)</a></div>
+</footer>
+</body>
+</html>

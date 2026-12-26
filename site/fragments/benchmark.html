@@ -1,0 +1,8 @@
+<p>{{bench_problems}} base problems in four families (running totals, orderings from pairwise comparisons, journey times, overlapping clubs), five difficulty levels each, every one written seven ways: an original, a paraphrase, the facts in another order, new names, an irrelevant sentence added, numbers in another format, and an edited twin with a different answer. {{bench_prompts}} prompts of {{words_min}} to {{words_max}} words, every one solved again from its text by an independent parser ({{validation_failures}} failures). All text is generated; no problem refers to a real person, place or product.</p>
+<div class="lab-links">
+  <a href="assets/flipaudit-v1.jsonl" download>Full benchmark: {{bench_prompts}} prompts (JSON Lines, 6.8 MB)</a>
+  <a href="assets/flipaudit-v1-lite.jsonl" download>Lite: {{lite_prompts}} prompts (1.4 MB)</a>
+  <a href="assets/example-responses-lite.jsonl" download>Example responses from a simulated model</a>
+  <a href="assets/DATASHEET.md">Datasheet</a>
+</div>
+<p>The generator is seeded: <code>python -m flipaudit benchmark --seed N</code> draws a fresh private copy with the same design, which no model can have seen in training. Use the public copy to compare with published results, and a private one when the result matters.</p>

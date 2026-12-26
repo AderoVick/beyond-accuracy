@@ -1,0 +1,14 @@
+{
+  "reps": 1000,
+  "design_reps": 500,
+  "glmm_reps": 500,
+  "replicates": 13000,
+  "boot": 200,
+  "truth_n": 2000000,
+  "workers": 11,
+  "cpu_hours": 21.08,
+  "seconds_moment": 0.017,
+  "seconds_calibration": 1.62,
+  "seconds_glmm": 19.6,
+  "glmm_iterations": 69.0
+}
