@@ -4,16 +4,16 @@
 <h2>What this work provides</h2>
 <ul>
   <li><strong>An open benchmark</strong> of {{bench_problems}} reasoning problems, each in six wordings with the same answer and an edited twin with a different one: {{bench_prompts}} prompts, every one machine-checked. Fresh private copies can be generated at will, so results cannot be inflated by a model having seen the questions.</li>
-  <li><strong>A scoring tool</strong> that reads a model's free-text answers and reports, with honest error bars: accuracy; how often repeated answers agree; how often answers change under rewording that should not matter, and how much of that accuracy cannot show; how often edited problems get stale answers; and whether stated confidence can be trusted.</li>
+  <li><strong>A scoring tool</strong> that reads a model's free-text answers and reports, with honest error bars: accuracy; how often repeated answers agree; how wording affects the chance of a correct answer, including changes hidden by average accuracy; how often edited problems get stale answers; and whether stated confidence can be trusted.</li>
   <li><strong>Evidence that the measurements work</strong>, from {{replicates_total}} simulated benchmark runs by models whose true behaviour is known, and a guide to how large an evaluation must be.</li>
 </ul>
 
 <h2>What the simulation showed</h2>
 <ul>
   <li>Five simulated models with identical accuracy ({{ta_steady}}%) differed nine-fold in how often rewording flipped their answers, and the tool told them apart in a single run.</li>
-  <li>The obvious flip-rate measure, one answer per wording, reported {{est_phi_naive_flip_steady}}% for a model whose rewordings flip {{tr_phi_unbiased_steady}}% of answers. It measures the model's randomness, not its sensitivity, and ranked the wrong model worst.</li>
+  <li>With one answer per wording, correctness differed in {{est_phi_naive_flip_steady}}% of comparisons for a model whose true excess flip rate was {{tr_phi_unbiased_steady}}%. Sampling noise dominated the comparison and distorted the model rankings.</li>
   <li>Error bars that treat responses as independent covered the truth as rarely as {{covnaive_all_lo}}% of the time instead of 95%; the usual calibration test flagged a well-calibrated model in {{rej_ce2_iid_steady}}% of runs. The corrected versions held their stated levels.</li>
-  <li>A stronger model can look more robust without being so: at the same underlying sensitivity, a {{ta_strong}}%-accurate model flipped {{phi_ratio_bs}} times fewer answers than a {{ta_brittle}}% one.</li>
+  <li>At the same log-odds sensitivity, the model with {{ta_strong}}% accuracy had a lower excess flip rate. The rate was {{phi_ratio_bs}} times as high for the model with {{ta_brittle}}% accuracy.</li>
 </ul>
 <p>No real language model was evaluated. The point of the simulation is to establish which measurements can be trusted before they are applied where the truth is unknown.</p>
 

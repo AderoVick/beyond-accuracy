@@ -273,8 +273,8 @@ def site_values() -> dict:
               "ex_secs": num(demo["seconds_report"], 2), "ex_glmm_secs": num(demo["glmm"]["seconds"], 1)})
     # headline tiles
     v["tile_1"] = f"{v['est_phi_naive_flip_steady']}%"
-    v["tile_1_text"] = (f"one-sample flip rate of a steady model whose rewordings flip only {v['tr_phi_unbiased_steady']}% "
-                        "of answers; the rest is sampling noise")
+    v["tile_1_text"] = ("one-sample flip rate for the steady model. Its true excess flip rate after accounting "
+                        f"for sampling noise is {v['tr_phi_unbiased_steady']}%")
     v["tile_2"] = f"{v['cov0_acc_all_naive_steady']}%"
     v["tile_2_text"] = ("coverage of ‘95%’ intervals for accuracy when every response is treated as independent "
                         f"(problems as the unit: {v['cov0_acc_all_cluster_steady']}%)")

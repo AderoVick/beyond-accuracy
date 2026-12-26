@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "flipaudit"
 version = "1.0.0"
-description = "Statistics for the failures that accuracy hides in language-model reasoning: a twin-problem benchmark, unbiased estimators of wording sensitivity, instability and calibration with problem-clustered inference, and a mixed-effects model for logit-scale sensitivity"
+description = "Statistics for the failures that accuracy hides in language-model reasoning: a twin-problem benchmark, unbiased estimators of wording sensitivity and instability, bias-corrected calibration error with problem-clustered inference, and a mixed-effects model for logit-scale sensitivity"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
