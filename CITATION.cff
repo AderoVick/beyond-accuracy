@@ -12,6 +12,7 @@ url: "https://aderovick.github.io/beyond-accuracy/"
 license: MIT
 preferred-citation:
   type: report
+  doi: "10.5281/zenodo.25655799"
   license: CC-BY-4.0
   title: "Beyond accuracy: a statistical framework for detecting hidden reasoning failures in large language models"
   authors:

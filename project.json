@@ -5,6 +5,7 @@
   "websiteUrl": "https://aderovick.github.io/beyond-accuracy/",
   "appUrl": "https://aderovick.github.io/beyond-accuracy/#demo",
   "status": "Working paper",
+  "paperDoi": "10.5281/zenodo.25655799",
   "featured": true,
   "topics": [
     "LLM Evaluation",

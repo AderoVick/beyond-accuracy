@@ -2,7 +2,7 @@
 
 **A statistical framework for detecting hidden reasoning failures in large language models**
 
-Victor Odhiambo Adero · independent statistician · working paper, 26 December 2026
+Victor Odhiambo Adero · independent statistician · working paper, 26 December 2026 · [DOI 10.5281/zenodo.25655799](https://doi.org/10.5281/zenodo.25655799)
 
 [Website and in-browser auditor](https://aderovick.github.io/beyond-accuracy/) · [Paper (HTML)](https://aderovick.github.io/beyond-accuracy/paper.html) · [PDF](https://aderovick.github.io/beyond-accuracy/paper.pdf) · [Brief](https://aderovick.github.io/beyond-accuracy/brief.html) · [Benchmark datasheet](benchmark/DATASHEET.md)
 
@@ -102,8 +102,10 @@ To rebuild the paper and site from the saved results, skip `run_study.py`. `buil
   title       = {Beyond accuracy: a statistical framework for detecting hidden reasoning failures in large language models},
   institution = {AderoVick working papers},
   year        = {2026},
-  url         = {https://aderovick.github.io/beyond-accuracy/},
-  note        = {Working paper, simulation study}
+  type        = {Working paper},
+  doi         = {10.5281/zenodo.25655799},
+  url         = {https://aderovick.github.io/beyond-accuracy/paper.html},
+  note        = {Simulation study. Benchmark and software at https://github.com/AderoVick/beyond-accuracy}
 }
 ```
 

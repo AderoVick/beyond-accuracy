@@ -2,13 +2,14 @@
 title: "{{paper_title}}"
 author: "Victor Odhiambo Adero"
 date: "{{date_text}}"
+doi: "{{paper_doi}}"
 ---
 
 # {{paper_title}}
 
 **Victor Odhiambo Adero** · Independent statistician  
 Working paper · {{date_text}} · Methods and simulation study  
-[Interactive auditor]({{base_url}}#demo) · [Code, benchmark and data]({{repo_url}})
+[DOI {{paper_doi}}](https://doi.org/{{paper_doi}}) · [Interactive auditor]({{base_url}}#demo) · [Code, benchmark and data]({{repo_url}})
 
 ## Abstract
 

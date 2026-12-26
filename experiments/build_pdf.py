@@ -9,6 +9,7 @@ BROWSER environment variable to use a browser installed somewhere else.
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
@@ -19,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
+PAPER_DOI = json.loads((ROOT / "project.json").read_text(encoding="utf-8"))["paperDoi"]
 
 # Written into the PDF's document properties, which indexers such as Google
 # Scholar read alongside the first page.
@@ -26,7 +28,8 @@ METADATA = {
     "/Title": "Beyond accuracy: a statistical framework for detecting hidden reasoning failures in large language "
               "models",
     "/Author": "Victor Odhiambo Adero",
-    "/Subject": "Working paper, 26 December 2026",
+    "/Subject": f"Working paper, 26 December 2026. DOI {PAPER_DOI}",
+    "/DOI": PAPER_DOI,
     "/Keywords": "large language models; evaluation; benchmarks; robustness; prompt sensitivity; consistency; "
                  "calibration; clustered standard errors; generalized linear mixed models; item response theory; "
                  "metamorphic testing; Monte Carlo simulation",

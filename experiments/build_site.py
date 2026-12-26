@@ -201,6 +201,8 @@ def site_values() -> dict:
     s, key, meta, truth, demo, stats = load()
     v = {"base_url": BASE_URL, "repo_url": REPO_URL, "paper_title": PAPER_TITLE, "date_iso": DATE_ISO,
          "date_slash": DATE_ISO.replace("-", "/"), "date_text": DATE_TEXT, "table_main": main_table(s)}
+    v["paper_doi"] = json.loads((ROOT / "project.json").read_text(encoding="utf-8"))["paperDoi"]
+    v["citation_bib"] = html.escape((ROOT / "CITATION.bib").read_text(encoding="utf-8").strip())
     v.update(row_values(s))
     # run sizes and computing
     v.update({"reps": big(key["reps"]), "design_reps": key["design_reps"], "glmm_reps": key["glmm_reps"],

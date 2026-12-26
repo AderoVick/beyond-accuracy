@@ -14,6 +14,7 @@
   <meta property="og:image" content="https://aderovick.github.io/beyond-accuracy/figures/fig1_profiles.png">
   <meta property="og:image:alt" content="Six simulated language models on five measures beyond accuracy">
   <meta property="article:published_time" content="2026-12-26">
+  <meta name="citation_doi" content="10.5281/zenodo.25655799">
   <meta name="citation_title" content="Beyond accuracy: a statistical framework for detecting hidden reasoning failures in large language models">
   <meta name="citation_author" content="Adero, Victor Odhiambo">
   <meta name="citation_author_orcid" content="https://orcid.org/0009-0004-9707-9954">
@@ -40,6 +41,8 @@
   },
   "inLanguage": "en",
   "creativeWorkStatus": "Working paper",
+  "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.25655799"},
+  "sameAs": "https://doi.org/10.5281/zenodo.25655799",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "encoding": {
     "@type": "MediaObject",
@@ -69,7 +72,7 @@
 <h1 id="beyond-accuracy-a-statistical-framework-for-detecting-hidden-reasoning-failures-in-large-language-models">Beyond accuracy: a statistical framework for detecting hidden reasoning failures in large language models</h1>
 <p><strong>Victor Odhiambo Adero</strong> · Independent statistician<br />
 Working paper · 26 December 2026 · Methods and simulation study<br />
-<a href="https://aderovick.github.io/beyond-accuracy/#demo">Interactive auditor</a> · <a href="https://github.com/AderoVick/beyond-accuracy">Code, benchmark and data</a></p>
+<a href="https://doi.org/10.5281/zenodo.25655799">DOI 10.5281/zenodo.25655799</a> · <a href="https://aderovick.github.io/beyond-accuracy/#demo">Interactive auditor</a> · <a href="https://github.com/AderoVick/beyond-accuracy">Code, benchmark and data</a></p>
 <h2 id="abstract">Abstract</h2>
 <p>Benchmark accuracy is an average, over problems, of one sampled answer to one wording of each problem. It cannot show whether a model's answer depends on how a problem is worded, whether repeated samples agree, whether the model notices that a problem has changed, or whether its stated confidence means anything, and the error bars reported with it usually treat every response as an independent observation. I propose a statistical framework with three parts: an open benchmark of 1,000 procedurally generated reasoning problems, each written in six wordings that share an answer and one minimally edited twin whose answer differs (7,000 prompts, every one re-solved from its text); estimators, all with the problem as the sampling unit, for accuracy, the disagreement between repeated samples, the chance that every sample is correct, the excess flip rate between wordings and the part of it that accuracy cannot show, stale answers to edited twins, and the calibration of stated confidence; and a binomial mixed model that measures wording sensitivity on the log-odds scale. I check every estimator in 13,000 simulated benchmark runs by models whose true failure processes are known, five of them with the same 75.0% accuracy. With one sample per wording, correctness differed in 22.6% of comparisons for a model whose true excess flip rate was 0.59%. The proposed estimator's intervals covered the truth in 94.4–95.9% of runs, and its test of hidden sensitivity rejected in 3.7% of runs for a model with none. Intervals that treated responses as independent covered accuracy over all wordings in 47–83% of runs; with problems as the unit, 94.2–99.2%. Spiegelhalter's calibration test with an independent-response variance called a calibrated model miscalibrated in 54.2% of runs, against 5.5% with a problem-clustered variance. The mixed model recovered the log-odds sensitivity with 94.6–97.2% coverage when correctly specified, and shows why flip rates make stronger models look more robust: at 92.0% and 75.0% accuracy with equal log-odds sensitivity, the weaker model's excess flip rate was 2.6 times as high. No real language model was evaluated; every result comes from simulated models with known truth. The benchmark, the scorer, the simulation and an in-browser auditor are open source.</p>
 <p><strong>Keywords</strong> · large language models, evaluation, benchmarks, robustness, prompt sensitivity, consistency, calibration, clustered standard errors, generalized linear mixed models, Monte Carlo simulation</p>
